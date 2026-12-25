@@ -1354,7 +1354,7 @@ $("#section-hyperliquid").each(function () {
   let tlev7Paths = gsap.timeline({
     scrollTrigger: {
       trigger: $(this), // Привязка анимации к текущей секции
-      start: "top center", // Анимация начинается, когда верх секции попадает в зону экрана
+      start: "clamp(top center)", // Анимация начинается, когда верх секции попадает в зону экрана
       end: "bottom top", // Анимация заканчивается, когда верх секции достигает 30% экрана
       markers: false // Для тестирования можно установить true
     },

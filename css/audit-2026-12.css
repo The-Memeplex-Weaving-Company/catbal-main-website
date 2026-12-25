@@ -15,7 +15,7 @@
   .primary-button, .secondary-button { scale: var(--read); }
   /* each one grows away from its neighbour */
   .ev2-note { transform-origin: 100% 100%; }
-  .ev4-note { transform-origin: 0 50%; }
+  .ev4-note { transform-origin: 0 0; translate: calc(.8rem + (var(--read) - 1) * 2.9rem) 0; } /* clear of the sticker and the arrow */
   .stonks-note { transform-origin: 100% 50%; }
   .ev5-note { transform-origin: 50% 0; }
   .ev8-text-1, .stonks-red-text, .primary-button { transform-origin: 0 50%; }
