@@ -1,0 +1,32 @@
+/* Fixes from the audit of December 2026. Loaded after the exported stylesheet, which stays untouched. */
+
+/* The red lines were 1.2 to 2.1:1 on black. */
+.ev3-text, .ev3-red-text, .ev5-red-text, .ev7-red-text, .stonks-red-text { background-image: linear-gradient(#ff5a5a, #ee4444); }
+.comics-red-text { color: #ff5a5a; }
+.question-mark-1, .question-mark-2 { filter: brightness(1.9); }
+.footer-copyright-text { opacity: .62; }
+.footer-copyright-text.relate { opacity: .5; }
+
+/* From here to 1100 px the page is a shrunken desktop: what has to be read grows, the pictures stay. */
+@media (min-width: 480px) and (max-width: 1100px) {
+  :root { --read: 1.12; }
+  .ev2-note, .ev4-note, .ev5-note, .stonks-note, .ev2-text, .ev5-text, .ev8-text-1, .ev8-text-2, .ev8-text-3, .hyperliqiud-text,
+  .ev3-text, .ev3-red-text, .ev5-red-text, .ev7-red-text, .stonks-red-text, .footer-copyright-text,
+  .primary-button, .secondary-button { scale: var(--read); }
+  /* each one grows away from its neighbour */
+  .ev2-note { transform-origin: 100% 100%; }
+  .ev4-note { transform-origin: 0 0; translate: calc(.8rem + (var(--read) - 1) * 2.9rem) 0; } /* clear of the sticker and the arrow */
+  .stonks-note { transform-origin: 100% 50%; }
+  .ev5-note { transform-origin: 50% 0; }
+  .ev8-text-1, .stonks-red-text, .primary-button { transform-origin: 0 50%; }
+  #hyperliqiud-text-1, #hyperliqiud-text-3 { transform-origin: 100% 50%; }
+  #hyperliqiud-text-2, #hyperliqiud-text-4 { transform-origin: 0 50%; }
+  .primary-button.footer-bttn { margin-right: calc((var(--read) - 1) * 8.5rem); }
+}
+@media (min-width: 480px) and (max-width: 900px) { :root { --read: 1.36; } }
+@media (min-width: 480px) and (max-width: 700px) { :root { --read: 1.65; } }
+
+@media (max-width: 479px) {
+  /* The whole letter fits on the phone. */
+  .ev4-main-img { width: 24.2rem; left: -.35rem; top: 4rem; }
+}
