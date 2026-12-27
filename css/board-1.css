@@ -1,0 +1,209 @@
+/* Loaded after the exported stylesheet, which stays untouched. Files here are cached for a year: a change needs a new file name. */
+
+/* The red lines were 1.2 to 2.1:1 on black. */
+.ev3-red-text, .ev5-red-text, .ev7-red-text, .stonks-red-text { background-image: linear-gradient(#ff5a5a, #ee4444); }
+.question-mark-1, .question-mark-2 { filter: brightness(1.9); }
+
+.whole, .ev2-text._2, .text-block-2 { white-space: nowrap; }
+#hyper-bttn { width: 12.8rem; }
+
+/* The paper about the brotherhood is as tall as its words; its top stays where the arrow starts. */
+.ev4-note { background: url("../note-brotherhood.svg") 50% / 100% 100% no-repeat; height: 17.2rem; bottom: 17.9rem; }
+@media (max-width: 479px) { .section-hyperliquid { height: 24rem; } }
+@media (max-width: 479px) { .ev4-note { height: 13.6rem; top: 30.6rem; bottom: auto; } }
+
+/* How much the reading matter grows on small screens. */
+:root { --read: 1; }
+
+/* From here to 1100 px the page is a shrunken desktop: what has to be read grows, the pictures stay. */
+@media (min-width: 480px) and (max-width: 1100px) {
+  :root { --read: 1.12; }
+  .ev2-note, .ev4-note, .ev5-note, .stonks-note, .ev2-text, .ev5-text,
+  .ev3-red-text, .ev5-red-text, .ev7-red-text, .stonks-red-text,
+  #hero-bttn, #hyper-bttn { scale: var(--read); }
+  /* each one grows away from its neighbour */
+  .ev2-note { transform-origin: 100% 100%; }
+  .ev4-note { transform-origin: 0 0; translate: calc(.8rem + (var(--read) - 1) * 2.9rem) 0; } /* clear of the sticker and the arrow */
+  .stonks-note { transform-origin: 100% 50%; }
+  .ev5-note { transform-origin: 50% 0; }
+  .stonks-red-text, #hero-bttn { transform-origin: 0 50%; }
+}
+@media (min-width: 480px) and (max-width: 900px) { :root { --read: 1.36; } }
+@media (min-width: 480px) and (max-width: 700px) { :root { --read: 1.65; } }
+
+@media (max-width: 479px) {
+  /* The whole letter fits on the phone. */
+  .ev4-main-img { width: 24.2rem; left: -.35rem; top: 4rem; }
+  /* It stood outside the screen. */
+  .ev6-text { width: 13rem; font-size: 1.75rem; top: .6rem; left: 5.9rem; }
+}
+
+/* Every piece shows up on its own when it is reached (js/board-1.js). */
+.piece { transition: opacity .4s ease-out, translate .8s cubic-bezier(.16, 1, .3, 1); }
+.piece.after { transition-delay: .15s; }
+.piece:not(.on) { opacity: 0; }
+.piece.rise:not(.on) { translate: 0 var(--rise); }
+.stroke path { stroke-dasharray: var(--len); stroke-dashoffset: 0; transition: stroke-dashoffset .6s ease-out .25s; }
+.stroke:not(.on) path { stroke-dashoffset: var(--len); }
+.primary-button-light, .secondary-button-light { transition: opacity .3s; }
+.primary-button:hover .primary-button-light, .secondary-button:hover .secondary-button-light { opacity: 1; }
+
+/* The evidence board: one sheet of cork under the whole page, as bright as the light makes it. */
+:root { --cork: 34rem; }
+body.body_main-page { background: linear-gradient(#0000007a, #0000007a), #14110f url("../cork-night.webp") 0 0 / var(--cork); }
+.section-hero, .post-content, .sections-blackbg, .evidence4-content { background: none; }
+/* Two darknesses, drawn small by js/board-1.js and softly stretched: one on the board alone, one over everything. */
+.dark, .board-shade { pointer-events: none; width: 100vw; height: 100vh; height: 100lvh; position: fixed; top: 0; left: 0; }
+.dark { z-index: 999999990; }
+.board-shade { z-index: -1; background: #000c; } /* until it is drawn */
+/* The screen glows in a black corner of the room, past the end of the board. */
+.section-hyperliquid::before { content: ""; z-index: -1; pointer-events: none; background: linear-gradient(#0000, #000 16rem); width: 100vw; margin-left: -50vw; position: absolute; top: -6rem; bottom: 0; left: 50%; }
+.section-hyperliquid { position: relative; }
+.footer { background-color: #000; }
+
+/* What hangs on the board throws a shadow on it. */
+.poster, .post-paper, .post-image-big, .post-image-small, .post-evidence, .ev2-main-img, .ev2-evidence, .ev2-note, .ev3-img-1, .ev3-img-2, .ev3-img-3,
+.ev4-main-img, .ev4-evidence, .ev4-note, .ev5-main-img, .ev5-note, [class^="e6-img"], .ev7-img, .ev7-sticker, .ev8-sticker, .ev8-img, [class^="e9-img"],
+.stonks-img, .stonks-note, .stonks-coin, .lurker:not(.glow), .claw { filter: drop-shadow(.15rem .5rem .45rem #000000b3); }
+.post-paper { mix-blend-mode: normal; }
+.pin { z-index: 13; pointer-events: none; width: 2.3rem; max-width: none; position: absolute; }
+
+/* The labels stay readable where the room is dark. */
+#post-evidence, #ev2-evidence, #ev3-img-1-ev, #ev3-img-2-ev, #ev3-img-3-ev, #ev4-evidence, #ev7-sticker, #ev8-sticker, #ev9-img-1, #e6-img-0, #stonks-img-1 { filter: brightness(1.5) drop-shadow(.15rem .5rem .45rem #000000b3); }
+@media (min-width: 480px) {
+  #ev9-img-1 { width: 21.5rem; top: 17.6rem; left: 9.9rem; }
+  #e6-img-0 { width: 18.5rem; }
+  #stonks-img-1 { width: 12.8rem; top: 5.2rem; }
+  /* What the enemies did, as loud as their names; each line ends where its arrow begins. */
+  .ev8-text-1, .ev8-text-2, .ev8-text-3 { font-size: max(1.7rem, 13px); line-height: 130%; top: 47.2rem; }
+  .ev8-text-1 { width: 20rem; }
+  .ev8-text-2, .ev8-text-3 { text-align: right; width: 18rem; left: 7.4rem; }
+  .ev8-text-3 { left: 10.6rem; }
+}
+
+/* The map hangs behind the cat as a poster. */
+.hero-cat-wrapper { rotate: 1.5deg; }
+.hero-cat { z-index: 1; position: relative; }
+.poster { width: 52rem; aspect-ratio: 4 / 3; position: absolute; bottom: -.6rem; right: -3rem; }
+.poster img { width: 100%; max-width: none; height: 100%; display: block; }
+.poster > img { filter: brightness(.62); }
+.poster { overflow: hidden; }
+/* Its own shade, with the hole for the light in the middle. */
+.ride, .poster-shade { position: absolute; top: 0; left: 0; will-change: transform; }
+.poster-shade { max-width: none; }
+.poster:not(.drawn)::after { content: ""; background: #00000084; position: absolute; inset: 0; }
+/* The opening fills the window: headline and poster hang in its middle, the newspaper looks in from below. */
+@media (min-width: 480px) {
+  .section-hero { --hero: clamp(42rem, 100vh - 6.75rem, 62rem); height: var(--hero); }
+  .hero-text-wrapper { padding-top: calc((var(--hero) - 32.4rem) / 2); }
+  .hero-cat-wrapper { width: 42.1rem; height: 40.5rem; bottom: calc((var(--hero) - 39.6rem) / 2); right: 6.5rem; }
+  .cat-light { width: 43.5rem; bottom: 8.8rem; left: -2.7rem; }
+  .section-post { margin-top: -4rem; }
+  /* The threads of the sphinx and the ticket end behind the currency. */
+  .stonks-content { margin-top: -3.4rem; }
+  .ev9-yarn-2 { z-index: -3; margin-top: 1.8rem; }
+}
+
+/* The yarn faded into the black page; on cork it is one thread from end to end. */
+svg[class*="yarn"] stop { stop-color: #53f2d4; }
+
+/* On wide screens the cards of the enemies slide across the whole board, not only its middle. */
+@media (min-width: 1441px) {
+  .sections-blackbg { overflow-x: clip; }
+  .ev8-cards-wrapper-pseudo { width: 100vw; left: 50%; margin-left: -50vw; }
+  .ev8-cards-wrapper { left: calc(50% + .13rem); }
+}
+
+/* Questions in red marker, on scraps of paper. */
+.ev3-red-text, .ev5-red-text, .ev7-red-text, .stonks-red-text { -webkit-text-fill-color: #b3001b; box-sizing: content-box; margin: -1.5rem -1.4rem; padding: 1.5rem 1.4rem; background: url("../678a6e8afbce91dc22463d37_ev5-note.svg") 50% / 100% 100% no-repeat; -webkit-background-clip: border-box; background-clip: border-box; }
+.question-mark-1, .question-mark-2 { filter: brightness(0) invert(1); }
+.button-content.secondary { border-color: #ffffffb3; }
+
+/* Who peeks out from behind the evidence: the light finds them, a moment later they are gone. */
+.lurker, .claw { --from-middle: calc(50% - 45rem); z-index: 0; max-width: none; position: absolute; top: var(--y); left: calc(var(--from-middle) + var(--x)); transition: translate .45s cubic-bezier(.5, 0, .75, 0), filter .35s; }
+.lurker:not(.glow, .lit), .claw:not(.lit) { filter: brightness(.22); }
+.one { --x: 57.6rem; --y: 17.6rem; width: 15rem; rotate: 74deg; }
+.one.gone { translate: -11rem 0; }
+.two { --x: 5.6rem; --y: 21rem; width: 11rem; rotate: -82deg; }
+.two.gone { translate: 8rem 0; }
+.claw { --x: 27.5rem; --y: 43.5rem; width: 17rem; rotate: 74deg; transition-duration: .35s; }
+.claw.gone { translate: 12rem -3rem; }
+
+/* In the dark only its eyes are left: the same drawing, the same place, so they never part. It blinks with its lids. */
+.glow { transition: translate .45s cubic-bezier(.5, 0, .75, 0); animation: blink 6s infinite; }
+.glow.two { animation-delay: -2.2s; }
+@keyframes blink { 0%, 94%, 100% { clip-path: inset(48% 0 39% 0); } 97% { clip-path: inset(54% 0 45% 0); } }
+
+/* The film grain was drawn in blocks of 3 px, which made sharp pictures look low-res. */
+#grain { opacity: .5; }
+#grain::before { background-size: 166.67px; }
+
+/* The way out: one row of buttons as wide as the title, the icons under it, everything on one left edge. */
+.footer-bttns-wrapper { gap: .75rem; width: 31.2rem; }
+.footer .primary-button, .footer-door { text-decoration: none; flex: auto; width: auto; height: calc(3rem * var(--read)); }
+.footer .button-content { font-size: calc(1.25rem * var(--read)); white-space: nowrap; justify-content: center; padding-left: 1rem; padding-right: 1rem; position: static; }
+.footer-door .button-content { transition: border-color .2s, color .2s; }
+.footer-door:hover .button-content, .footer-door:focus-visible .button-content { color: #5ce5cf; border-color: #5ce5cf; }
+.footer-socials-bttns { gap: 1rem; }
+.footer-copyright-text { opacity: .62; font-size: calc(.94rem * var(--read)); }
+
+/* The last screen: the letter and the words stand in the middle, closer to the screen above. */
+@media (min-width: 480px) {
+  .footer-img-2 { height: auto; align-self: flex-start; } /* a square drawing: stretched to the row it came out squashed */
+  .footer { height: 32rem; margin-top: -4rem; background: linear-gradient(#0000, #000 4rem); }
+  .footer-content { left: 1.6rem; }
+  .footer-copyright-text { bottom: 2.6rem; left: 45.5rem; }
+}
+@media (min-width: 480px) and (max-width: 900px) {
+  .footer { height: 37rem; }
+  .footer-bttns-wrapper { flex-wrap: wrap; width: 33rem; }
+  .footer .primary-button { width: 100%; }
+  .footer .button-content { padding-left: .6rem; padding-right: .6rem; }
+}
+@media (min-width: 480px) and (max-width: 700px) {
+  .footer { height: 39rem; }
+  .footer .button-content { padding-left: .3rem; padding-right: .3rem; }
+}
+
+/* The ball of yarn drops in, and a tug on it pulls the page down. */
+/* The headline ends before the cat's paw; the ball keeps its gap and the thread still reaches the coin. */
+@media (min-width: 480px) {
+  .h1 { font-size: 9.25rem; }
+  .hero-ball { width: 6rem; left: 11.2rem; }
+  .yarn-hero { transform-origin: 50% 0; scale: 1 1.08; }
+}
+.hero-ball { animation: drop 1s cubic-bezier(.16, 1, .3, 1) backwards; }
+.hero-ball.tug { animation: tug 1.8s cubic-bezier(.45, 0, .2, 1); }
+@keyframes drop { from { translate: 0 -30rem; rotate: -300deg; } }
+@keyframes tug { 0% { rotate: 0deg; } 12% { translate: 0 .5rem; rotate: 25deg; } 24% { translate: 0 0; } 100% { rotate: -900deg; } }
+#hero-bttn .primary-button-chevron { rotate: 90deg; }
+
+@media (max-width: 479px) {
+  :root { --cork: 24rem; }
+  .pin { width: 1.7rem; }
+  .poster { width: 30rem; bottom: -.4rem; right: -3rem; }
+  .lurker, .claw { --from-middle: 0rem; }
+  .one { --x: -2.7rem; --y: 1rem; width: 7.5rem; rotate: 80deg; }
+  .one.gone { translate: -6rem 0; }
+  .two { display: none; }
+  .claw { --x: 14.6rem; --y: 25.4rem; width: 7rem; rotate: -68deg; }
+  .claw.gone { translate: -5rem 0; }
+  .footer { height: 37rem; }
+  .footer-bttns-wrapper { flex-flow: wrap; gap: 1.2rem .8rem; width: 100%; }
+  .footer .primary-button { width: 100%; }
+  .footer .button-content { padding-left: .3rem; padding-right: .3rem; }
+  .footer-door .text-block-2 { font-size: .86em; }
+  .footer-socials-bttns { justify-content: space-between; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece, .stroke path, .lurker, .claw { transition: none; }
+  .hero-ball, .hero-ball.tug { animation: none; }
+}
+
+/* The two pieces the numbers always promised: meme #14 and the ticket, #18. */
+.e6-img-9 { z-index: 0; width: 17.5rem; height: auto; position: absolute; top: 8.7rem; left: 2.6rem; }
+.e9-img-4 { z-index: 4; width: 28rem; height: auto; position: absolute; top: 30.6rem; left: 44.5rem; }
+@media (max-width: 479px) {
+  .e6-img-9 { width: 9rem; top: 31rem; left: .3rem; }
+  .e9-img-4 { width: 15.4rem; top: 21rem; left: 7.6rem; }
+}

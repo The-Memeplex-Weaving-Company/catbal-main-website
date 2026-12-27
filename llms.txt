@@ -1,0 +1,27 @@
+# Catbal
+
+> Catbal is definitely NOT a secret cat organization that is pulling strings from the shadows. But just in case: catbalio.
+
+Out of character: Catbal is an art and meme project about a hooded cat society, with a token on Hyperliquid and an NFT collection, Illumeownati, on HyperEVM. The site is satire: an evidence board collected by someone who tries to prove that Catbal exists. In the story Catbal opposes the "cabals": manipulation, greed and lies.
+
+## Places
+
+- [Catbal](https://www.catbal.io/): the evidence board and the start of the story
+- [Pawtrait Gallery](https://pawtrait.catbal.io/): portraits of Catbal members
+- [The Meowvre](https://meowvre.catbal.io/): Catbal's museum, 731 works on three floors, by invitation only
+- [Illumeownati](https://opensea.io/collection/illumeownati): the NFT collection, 1,776 cats on HyperEVM
+- [Links](https://links.catbal.io/): all official links in one place
+
+## Official accounts
+
+- X: https://x.com/catbal
+- Telegram: https://t.me/catbalhl
+- Discord: https://discord.gg/N3MhXyDmDP
+
+The Telegram address has no underscore. Accounts that are not listed here do not belong to Catbal.
+
+## Token
+
+- Name and symbol: CATBAL
+- HyperEVM contract: 0x11735dBd0B97CfA7Accf47d005673BA185f7fd49
+- Market: [CATBAL/USDC on Hyperliquid](https://app.hyperliquid.xyz/trade/CATBAL/USDC)
