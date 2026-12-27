@@ -1,0 +1,86 @@
+/* Evidence that can be picked up (js/evidence-1.js). */
+.pickable { cursor: pointer; transition: scale .25s ease-out, opacity .5s ease-out; }
+.pickable.near { scale: 1.025; }
+/* On a layer of its own from the start: Chrome moved a picture by half a pixel when it began to grow. */
+@media (hover: hover) { .pickable { will-change: transform; } }
+.pickable.taken { visibility: hidden; }
+.can-take, .can-take * { cursor: url("../cursor-eye.png") 3 3, pointer; }
+.pickable[tabindex]:focus-visible, .held button:focus-visible, .held a:focus-visible { outline: 3px solid #53f2d4; outline-offset: 4px; }
+.pickable.quiet[tabindex]:focus-visible { outline: none; }
+
+.held { background: none; border: 0; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; position: fixed; inset: 0; overflow: hidden; overscroll-behavior: contain; touch-action: pinch-zoom; }
+.held::backdrop { background: none; }
+.held:focus { outline: none; }
+.held-room { background: radial-gradient(75% 75% at 50% 50%, #050303d9, #050303f5); opacity: 0; transition: opacity .4s ease-out; position: absolute; inset: 0; }
+.held.open .held-room { opacity: 1; }
+.held-stage { perspective: 1800px; position: absolute; inset: 0; }
+.held-fly, .held-tilt, .held-card { transform-style: preserve-3d; width: 0; height: 0; }
+.held-fly { position: absolute; top: 50%; left: 50%; will-change: transform; }
+.held-tilt { transition: transform .25s ease-out; }
+.held-card { cursor: pointer; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+.held-card.turned { transform: rotateY(180deg); }
+/* Safari paints a masked paper even when it faces away, so each side also leaves for real, as the turn passes its edge. */
+.held-front, .held-paper, .held-back { transition: visibility 0s .13s; }
+.held-card:not(.turned) :is(.held-paper, .held-back), .held-card.turned .held-front { visibility: hidden; }
+
+.held-front, .held-paper { backface-visibility: hidden; -webkit-backface-visibility: hidden; position: absolute; }
+.held-front { background: center / 100% 100% no-repeat; }
+.held-front.reading { transition: transform .65s cubic-bezier(.45, .05, .15, 1), visibility 0s .13s; }
+.held-shade { background: #050303eb; opacity: 0; transition: opacity .5s ease-out; position: absolute; inset: -1px; }
+.held-shade.on { opacity: 1; }
+.held-picture { width: 100%; max-width: none; height: 100%; display: block; }
+/* The back has the outline of the front, torn corners included. */
+.held-paper { background: #d9d5cb linear-gradient(115deg, #ffffff59, #0000 45%, #00000026); mask-size: 100% 100%; mask-composite: intersect; }
+.held-paper.board { background: #3a2a1d linear-gradient(115deg, #ffffff14, #0000 45%, #0006); }
+.held-back { container-type: size; backface-visibility: hidden; -webkit-backface-visibility: hidden; justify-content: center; align-items: center; display: flex; position: absolute; transform: translate(-50%, -50%) rotateY(180deg); }
+
+/* A door: a photo of the place, its name under it. Both grow with the paper. */
+.held-door { --photo: min(78cqw, 118cqh); color: #14110d; text-align: center; letter-spacing: -.02em; font: 700 clamp(1.25rem, var(--photo) * .075, 2.7rem)/1.2 Kalam, cursive; text-decoration: none; flex-flow: wrap; justify-content: center; gap: .7em 1.4em; width: var(--photo); display: flex; }
+.held-door[hidden] { display: none; }
+.held-door img { object-fit: cover; aspect-ratio: 16 / 9; background: #fff; border: calc(var(--photo) * .022) solid #fff; width: 100%; box-shadow: 0 .4rem .9rem #0006; rotate: -2deg; transition: rotate .3s ease-out, scale .3s ease-out; }
+.held-door[data-back="hall"] { --photo: min(78cqw, 98cqh); margin-top: -5cqh; } /* the name stays clear of the torn holes */
+.held-door[data-back="meowvre"] { --photo: min(58cqw, 108cqh); margin-left: 26cqw; } /* beside the stub of the ticket, not across the tear line */
+.held-door[data-back="x"] img, .held-door[data-back="coin"] img { aspect-ratio: 1; width: 66%; }
+.held-door[data-back="coin"] img { box-shadow: none; background: none; border: 0; }
+.held-door:hover img { scale: 1.03; rotate: 0deg; }
+.held-door span, .held-door a { color: inherit; text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .28em; white-space: nowrap; padding: .15em 0; }
+.held-door svg { fill: currentColor; width: .7em; height: .8em; margin-left: .15em; display: inline-block; }
+.held-paper.board + .held-back .held-door { color: #fff; }
+
+/* Lettered backs and the stub of the ticket: styled here, shown when the page brings them. */
+@font-face { font-family: Catbalio; src: url("../catbalio-1.woff") format("woff"); font-display: swap; }
+.held-letter { color: #0a5c52; font: min(125cqh, 95cqw)/1 Catbalio, Kalam, cursive; opacity: 0; filter: blur(6px); rotate: -4deg; }
+.held-letter.dry { opacity: 1; filter: none; transition: opacity 1.1s ease-in, filter 1.1s ease-in; }
+.held-letter[hidden], .held-stub[hidden], .word.all + .stub-hint { display: none; }
+.held-stub { --letter: 5.3cqw; color: #0a1a19; text-align: center; flex-direction: column; align-items: center; gap: 4cqh; width: 25cqw; display: flex; position: absolute; top: 50%; left: 4cqw; transform: translate(-50%, -50%); }
+.stub-title { font: calc(var(--letter) * .74)/1 Catbalio, Kalam, cursive; letter-spacing: .04em; }
+.stub-hint { font: 700 clamp(11px, 1.9cqw, 18px)/1.2 Kalam, cursive; }
+.word { flex-wrap: wrap; justify-content: center; gap: calc(var(--letter) * .16) calc(var(--letter) * .12); display: flex; }
+.word b { -webkit-text-stroke: .025em; border-bottom: max(1.5px, .07em) solid; width: .8em; height: 1.02em; color: #0a5c52; font: var(--letter)/1.05 Catbalio, Kalam, cursive; text-align: center; }
+.word i { flex-basis: 100%; height: 0; margin-top: calc(var(--letter) * -.16); }
+.word.all b { border-color: #0000; }
+
+.found { --letter: 20px; cursor: pointer; color: #0a1a19; background: #e7efe9 linear-gradient(115deg, #fff9, #0000 45%, #0000001f); border: 0; flex-direction: column; align-items: center; gap: 7px; padding: 9px 9px 8px 13px; display: flex; position: fixed; top: 12px; left: 10px; z-index: 999999991; rotate: -3deg; opacity: 0; visibility: hidden; translate: -130% 0; transition: translate .5s cubic-bezier(.3, 1.2, .5, 1), opacity .3s, visibility .5s; mask: radial-gradient(circle at 0 50%, #0000 2.6px, #000 3.2px) 0 0 / 100% 9px; }
+.found .word { width: calc(var(--letter) * 4.7); }
+.found.ready { opacity: 1; visibility: visible; translate: none; }
+.found.ready.away { opacity: 0; visibility: hidden; }
+.found:hover { scale: 1.05; }
+.found:focus-visible { outline: 3px solid #53f2d4; outline-offset: -4px; }
+.held-said { clip-path: inset(50%); width: 1px; height: 1px; margin: 0; position: absolute; overflow: hidden; }
+@media (min-width: 768px) { .found { --letter: 24px; top: 18px; left: 18px; } }
+
+.held button:not(.found) { color: #fff; cursor: pointer; background: #0009; border: 1px solid #ffffffb3; border-radius: 50%; justify-content: center; align-items: center; width: 3.2rem; min-width: 44px; height: 3.2rem; min-height: 44px; padding: 0; transition: color .2s, border-color .2s, opacity .3s; display: flex; }
+.held button[hidden] { display: none; }
+.held button:not(.found):hover { color: #5ce5cf; border-color: #5ce5cf; }
+.held button:disabled { opacity: .3; pointer-events: none; }
+.held:not(.open) button:not(.found) { opacity: 0; }
+.held button svg { fill: none; stroke: currentColor; stroke-width: 2.2px; stroke-linecap: round; stroke-linejoin: round; width: 1.6rem; height: 1.6rem; }
+.held-before svg { transform: scaleX(-1); }
+.held .held-before svg, .held .held-after svg { fill: currentColor; stroke: none; width: 1rem; height: 1.2rem; }
+.held-close { position: absolute; top: 1.4rem; right: 1.4rem; }
+.held-hands { pointer-events: none; justify-content: center; gap: 1rem; display: flex; position: absolute; bottom: 1.4rem; left: 0; right: 0; }
+.held-hands button { pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pickable, .held-room, .held-tilt, .held-card, .held button, .held-shade, .held-letter.dry, .found, .held-front, .held-paper, .held-back { transition: none; }
+}
